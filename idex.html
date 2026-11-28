@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máy tính Online</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#1e90ff,#8a2be2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 20px #3335;
+}
+input, select, button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+button {
+    background: #1677ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+#ketqua {
+    color: #1677ff;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<div class="box">
+    <h2>🧮 Máy tính Online</h2>
+    <input type="number" id="a" placeholder="Số thứ nhất">
+    <select id="phep">
+        <option value="+">Cộng (+)</option>
+        <option value="-">Trừ (-)</option>
+        <option value="*">Nhân (×)</option>
+        <option value="/">Chia (÷)</option>
+    </select>
+    <input type="number" id="b" placeholder="Số thứ hai">
+    <button onclick="tinh()">TÍNH KẾT QUẢ</button>
+    <h3 id="ketqua">Kết quả sẽ hiện ở đây</h3>
+</div>
+<script>
+function tinh() {
+    const a = document.getElementById("a").value;
+    const b = document.getElementById("b").value;
+    const p = document.getElementById("phep").value;
+    const kq = document.getElementById("ketqua");
+
+    if (a === "" || b === "") {
+        kq.textContent = "Vui lòng nhập đủ hai số!";
+        return;
+    }
+
+    const x = Number(a);
+    const y = Number(b);
+    let result;
+
+    if (p === "+") result = x + y;
+    else if (p === "-") result = x - y;
+    else if (p === "*") result = x * y;
+    else if (p === "/") {
+        if (y === 0) {
+            kq.textContent = "Không thể chia cho 0!";
+            return;
+        }
+        result = x / y;
+    }
+
+    kq.textContent = "Kết quả: " + result;
+}
+</script>
+</body>
+</html>
